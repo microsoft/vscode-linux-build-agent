@@ -1,3 +1,5 @@
+pr: none
+
 parameters:
   - name: github_release
     displayName: Create Github Release
