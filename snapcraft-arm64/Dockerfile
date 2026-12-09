@@ -31,6 +31,7 @@ RUN download_url="$(curl -fsSL -H 'X-Ubuntu-Series: 16' -H 'X-Ubuntu-Architectur
       curl -fsSL "$download_url" --output snapcraft.snap
 RUN mkdir -p /snap/snapcraft
 RUN unsquashfs -d /snap/snapcraft/current snapcraft.snap
+RUN rm -f /snap/snapcraft/current/libexec/snapcraft/chisel
 
 # Embed python dependencies in the snapcraft snap.
 RUN ln -sf python3.12 /snap/snapcraft/current/usr/bin/python3
