@@ -200,7 +200,7 @@ extends:
                 - task: GithubRelease@1
                   displayName: Create GitHub Release
                   inputs:
-                    gitHubConnection: oauth
+                    gitHubConnection: Monaco
                     repositoryName: microsoft/vscode-linux-build-agent
                     action: create
                     addChangeLog: false
