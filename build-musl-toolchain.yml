@@ -14,11 +14,26 @@ steps:
   displayName: 'Prepare dependencies'
 - script: |
     set -e
-    git clone https://github.com/richfelker/musl-cross-make/
+    manifest="$PWD/musl-toolchain.sha256"
+    git clone --no-checkout https://github.com/richfelker/musl-cross-make/
     cd musl-cross-make
+    git checkout --detach 33ed1915d66485ac9a5efd5995410bca6cd8ff26
+
+    archives=()
+    while read -r checksum archive; do
+      archives+=("sources/$archive")
+    done < "$manifest"
+
+    # musl.libc.org can time out on build agents; use Buildroot's source mirror.
+    make GNU_SITE=https://mirrors.kernel.org/gnu \
+      MUSL_SITE=https://sources.buildroot.net/musl \
+      DL_CMD='curl --fail --location --proto =https --connect-timeout 15 --speed-limit 1024 --speed-time 60 --retry 5 --retry-delay 5 --retry-all-errors --output' \
+      "${archives[@]}"
+    (cd sources && sha256sum --strict --check "$manifest")
+
+    # An absolute SOURCES path disables musl-cross-make's download rules.
     make TARGET=${{ parameters.tuple }} GCC_VER=10.3.0 BINUTILS_VER=2.33.1 LINUX_VER=5.8.5 \
-      GNU_SITE=https://mirrors.kernel.org/gnu \
-      DL_CMD='curl --fail --location --connect-timeout 15 --speed-limit 1024 --speed-time 60 --retry 5 --retry-delay 5 --retry-all-errors --output' install
+      SOURCES="$PWD/sources" install
   displayName: 'Build toolchain'
 - script: |
     set -e

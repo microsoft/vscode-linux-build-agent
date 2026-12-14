@@ -18,8 +18,9 @@ steps:
   displayName: 'Prepare dependencies'
 - script: |
     set -e
-    # https results in a connection error, so we have to use http
-    wget http://crosstool-ng.org/download/crosstool-ng/crosstool-ng-1.26.0.tar.bz2
+    curl --fail --location --proto '=https' --retry 5 --output crosstool-ng-1.26.0.tar.bz2 \
+      https://github.com/crosstool-ng/crosstool-ng/releases/download/crosstool-ng-1.26.0/crosstool-ng-1.26.0.tar.bz2
+    printf '%s  %s\n' e1c288d6f7edb479a2077d610ef7f86604c4e25420cfefd6642bef09599900b2 crosstool-ng-1.26.0.tar.bz2 | sha256sum --strict --check -
     tar -xjf crosstool-ng-1.26.0.tar.bz2
     cd crosstool-ng-1.26.0
     ./configure --prefix=`pwd`/out
