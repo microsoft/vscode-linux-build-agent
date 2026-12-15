@@ -14,7 +14,7 @@ steps:
   displayName: 'Prepare dependencies'
 - script: |
     set -e
-    manifest="$PWD/musl-toolchain.sha256"
+    manifest="$PWD/toolchain/musl-toolchain.sha256"
     git clone --no-checkout https://github.com/richfelker/musl-cross-make/
     cd musl-cross-make
     git checkout --detach 33ed1915d66485ac9a5efd5995410bca6cd8ff26
